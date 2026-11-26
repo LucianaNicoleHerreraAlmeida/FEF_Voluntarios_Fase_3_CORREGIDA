@@ -1,0 +1,13 @@
+---
+import "../styles.css";
+import {opportunities} from "../data/opportunities.js";
+import Header from "../components/Header.astro";
+import Home from "../components/Home.astro";
+import Listings from "../components/Listings.astro";
+import Detail from "../components/Detail.astro";
+import Application from "../components/Application.astro";
+import Profile from "../components/Profile.astro";
+import Program from "../components/Program.astro";
+import Footer from "../components/Footer.astro";
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#071e4e"/><meta name="description" content="FEF Voluntarios: propuesta académica de un portal para explorar y postular a experiencias de voluntariado en el fútbol ecuatoriano."/><title>FEF Voluntarios | Inicio</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet"/></head><body><Header/><main class="page-transition" id="main-content"><div data-page="inicio"><Home/></div><div data-page="convocatorias" hidden><Listings/></div><div data-page="detalle" hidden>{opportunities.map(selected=><Detail selected={selected}/>)}</div><div data-page="postulacion" hidden><Application/></div><div data-page="perfil" hidden><Profile/></div><div data-page="programa" hidden><Program/></div></main><Footer/><script>import "../scripts/portal.js";</script></body></html>
